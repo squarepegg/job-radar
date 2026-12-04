@@ -1,0 +1,7 @@
+company,ats,slug,priority,notes
+GitLab,greenhouse,gitlab,2,
+Tailscale,greenhouse,tailscale,2,
+Linear,ashby,linear,2,
+Supabase,ashby,supabase,2,
+Docker,ashby,docker,2,
+OpenLane,workday,openlane.wd115/OPENLANE_Careers,2,Workday slug is host/site

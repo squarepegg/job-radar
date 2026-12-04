@@ -1,0 +1,14 @@
+# your data
+companies.csv
+contacts.csv
+status.csv
+discovered.csv
+seen.json
+digest.md
+unapplied.md
+radar.log
+universe.csv
+universe-state.json
+__pycache__/
+tests/__pycache__/
+*.tmp
