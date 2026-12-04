@@ -144,7 +144,13 @@ GO_ALT = re.compile(
     r"ability to learn)\b",
     re.I,
 )
-GO_SOFT = re.compile(r"(?:nice to have|a plus|bonus|preferred|desirable)", re.I)
+# "Rust preferred" after a required list is still a requirement; only a language that
+# is itself described as a plus or "is preferred" is soft.
+GO_SOFT = re.compile(
+    r"(?:nice to have|a plus|bonus|preferably|preferred qualifications|"
+    r"\b(?:is|are|would be)\s+(?:a\s+)?(?:preferred|desirable))",
+    re.I,
+)
 LANG_NAMES = {"go": "Golang", "golang": "Golang", "c++": "C++"}
 
 

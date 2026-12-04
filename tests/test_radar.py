@@ -240,6 +240,16 @@ class GateTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(reason, "hard Rust requirement")
 
+    def test_required_list_with_preferred_language_still_fails(self):
+        ok, reason = radar.hard_gate(job(description="- Deep knowledge of at least one of Rust, C++, or Go (Rust preferred)"))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "hard Rust requirement")
+
+    def test_language_that_is_preferred_passes(self):
+        for text in ["Go experience is preferred; strong experience in another language is welcome.", "Preferably proficient in Go or TypeScript."]:
+            ok, reason = radar.hard_gate(job(description=text))
+            self.assertTrue(ok, f"{text}: {reason}")
+
     def test_cpp_requirement_fails(self):
         ok, reason = radar.hard_gate(job(description="Strong C++ expertise is required."))
         self.assertFalse(ok)
