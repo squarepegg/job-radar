@@ -250,6 +250,11 @@ class GateTests(unittest.TestCase):
             ok, reason = radar.hard_gate(job(description=text))
             self.assertTrue(ok, f"{text}: {reason}")
 
+    def test_deeply_competent_in_a_language_list_fails(self):
+        ok, reason = radar.hard_gate(job(description="- Deeply competent in some of the technologies we use: Go, networking, Kubernetes"))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "hard Golang requirement")
+
     def test_cpp_requirement_fails(self):
         ok, reason = radar.hard_gate(job(description="Strong C++ expertise is required."))
         self.assertFalse(ok)

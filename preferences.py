@@ -131,7 +131,7 @@ LANG = (
 LANG_ANON = LANG.replace("?P<lang>", "?:")
 GO_HARD = re.compile(
     r"(?:\b\d+\+?\s*years?[^.]{0,70}" + LANG
-    + r"|\b(?:proficien(?:t|cy)|expertise|strong|deep|solid)\b[^.]{0,60}" + LANG_ANON
+    + r"|\b(?:proficien(?:t|cy)|expertise|expert|strong|deep(?:ly)?|solid|fluent|fluency|competent)\b[^.]{0,60}" + LANG_ANON
     + r"|\bmust have\b[^.]{0,40}" + LANG_ANON
     + r"|" + LANG_ANON + r"[^.]{0,40}\b(?:required|must|essential)\b"
     + r"|\b(?:built|written|stack)\b[^.]{0,40}" + LANG_ANON + r")",
